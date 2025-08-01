@@ -1,4 +1,5 @@
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage, ToolMessage
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_openai import ChatOpenAI
 from langchain_anthropic import ChatAnthropic
 from typing import List, Optional
@@ -37,6 +38,13 @@ class ToolsCallingAgentWithMem:
             self.llm = ChatOpenAI(model=model_name)
         elif model_name in ANTHROPIC_AI_MODELS:
             self.llm = ChatAnthropic(model=model_name)
+        
+         # Initialize LLM với Gemini
+        self.llm = ChatGoogleGenerativeAI(
+            model="gemini-2.5-flash",  # Hoặc "gemini-1.0-pro" tùy ý
+            google_api_key=os.getenv("GEMINI_API_KEY"),
+            temperature=0
+        )
             
         # Set system prompt
         if system_prompt is None:
